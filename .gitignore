@@ -1,0 +1,7 @@
+# Downloaded datasets (data_trf.py)
+imdb.*.pkl.gz
+enwik8.gz
+
+# Python
+__pycache__/
+.venv/

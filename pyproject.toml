@@ -2,4 +2,9 @@
 name = "assignment-3"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "wget>=3.2",
+]
