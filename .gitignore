@@ -5,3 +5,6 @@ enwik8.gz
 # Python
 __pycache__/
 .venv/
+
+# Local Claude instructions
+CLAUDE.local.md
