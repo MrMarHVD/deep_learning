@@ -36,11 +36,15 @@ def simple_self_attention(x):
 
 
 class AttentionClassifier(nn.Module):
-    """Embedding -> self-attention (simple or full) -> select pool -> linear."""
+    """Embedding (+ optional position embedding) -> self-attention (simple or full) -> select pool -> linear."""
 
-    def __init__(self, vocab_size, numcls, full_attention):
+    def __init__(self, vocab_size, numcls, full_attention, position_embeddings=False):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, EMB)
+        if position_embeddings:
+            self.position_embedding = nn.Embedding(MAX_LENGTH, EMB)
+        else:
+            self.position_embedding = None
         if full_attention:
             self.attention = MultiHeadSelfAttention(EMB, HEADS)
         else:
@@ -48,7 +52,12 @@ class AttentionClassifier(nn.Module):
         self.linear = nn.Linear(EMB, numcls)
 
     def forward(self, x):
+        time = x.size(1)
         x = self.embedding(x)
+        if self.position_embedding is not None:
+            positions = torch.arange(time, device=x.device)
+            # (time, emb) broadcasts over the batch dimension of (batch, time, emb)
+            x = x + self.position_embedding(positions)
         x = self.attention(x)
         x = x[:, 0, :]
         return self.linear(x)
