@@ -75,13 +75,14 @@ def accuracy(model, x_val, y_val, pad_index, device, batch_size=256):
     return correct / len(x_val)
 
 
-def run(dataset_name, full_attention, seed, device):
-    settings = SETTINGS[dataset_name]
+def run(dataset_name, full_attention, seed, device, position_embeddings=False, **overrides):
+    """Train one model; overrides (epochs, batch_size, lr) replace the dataset's default SETTINGS."""
+    settings = {**SETTINGS[dataset_name], **overrides}
     torch.manual_seed(seed)
     (x_train, y_train), (x_val, y_val), (i2w, w2i), numcls = settings["loader"]()
     pad_index = w2i[".pad"]
 
-    model = AttentionClassifier(len(i2w), numcls, full_attention).to(device)
+    model = AttentionClassifier(len(i2w), numcls, full_attention, position_embeddings).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=settings["lr"])
     batch_size = settings["batch_size"]
 
@@ -99,7 +100,8 @@ def run(dataset_name, full_attention, seed, device):
             optimizer.step()
 
         accuracies.append(accuracy(model, x_val, y_val, pad_index, device))
-        print(f"{dataset_name} full={full_attention} seed={seed} epoch={epoch + 1} "
+        print(f"{dataset_name} full={full_attention} pos={position_embeddings} lr={settings['lr']} "
+              f"batch={batch_size} seed={seed} epoch={epoch + 1} "
               f"val_acc={accuracies[-1]:.3f}", flush=True)
     return accuracies
 
