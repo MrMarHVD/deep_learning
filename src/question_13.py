@@ -8,7 +8,7 @@ import torch.nn.functional as F
 import data_trf as data
 from question_10 import sample_batch
 from question_11 import CONTEXT, AutoregressiveTransformer
-from question_12 import get_device, train, validation_bits
+from question_12 import TRAIN_SIZE, get_device, train, validation_bits
 
 STEPS = 50_000
 EVAL_EVERY = 10_000
@@ -80,7 +80,7 @@ def plot(losses, gradient_norms, evaluations, path):
 def main():
     torch.manual_seed(0)
     device = get_device()
-    (train_data, val_data), (i2c, c2i) = data.load_toy(final=False)
+    (train_data, val_data), (i2c, c2i) = data.load_toy(ntrain=TRAIN_SIZE, final=False)
     model = AutoregressiveTransformer(len(i2c)).to(device)
 
     seed = sample_batch(val_data, SEED_LENGTH, 1)[0]

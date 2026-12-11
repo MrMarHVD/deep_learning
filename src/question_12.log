@@ -1,0 +1,5 @@
+device=cuda train_size=10000000 context=256 batch_size=32 lr=0.0003 warmup=1000 clip=1.0
+Validation estimate over 1000 batches of 16 (last position only)
+Uniform guess: 4.954 bits
+At initialisation: 5.402 bits
+After 2000 training batches: 0.564 bits

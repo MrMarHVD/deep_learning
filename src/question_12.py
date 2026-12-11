@@ -13,6 +13,7 @@ LR = 3e-4
 WARMUP = 1000
 CLIP = 1.0
 TRAIN_STEPS = 2000
+TRAIN_SIZE = 10_000_000
 VAL_BATCHES = 1000
 VAL_BATCH_SIZE = 16
 LOG_PATH = "question_12.log"
@@ -73,7 +74,7 @@ def train(model, sequence, steps, device, batch_size=BATCH_SIZE, lr=LR, warmup=W
 def main():
     torch.manual_seed(0)
     device = get_device()
-    (train_data, val_data), (i2c, c2i) = data.load_toy(final=False)
+    (train_data, val_data), (i2c, c2i) = data.load_toy(ntrain=TRAIN_SIZE, final=False)
     model = AutoregressiveTransformer(len(i2c)).to(device)
 
     before = validation_bits(model, val_data, device)
@@ -83,7 +84,7 @@ def main():
 
     after = validation_bits(model, val_data, device)
     lines = [
-        f"device={device} context={CONTEXT} batch_size={BATCH_SIZE} lr={LR} warmup={WARMUP} clip={CLIP}",
+        f"device={device} train_size={TRAIN_SIZE} context={CONTEXT} batch_size={BATCH_SIZE} lr={LR} warmup={WARMUP} clip={CLIP}",
         f"Validation estimate over {VAL_BATCHES} batches of {VAL_BATCH_SIZE} (last position only)",
         f"Uniform guess: {math.log2(len(i2c)):.3f} bits",
         f"At initialisation: {before:.3f} bits",
