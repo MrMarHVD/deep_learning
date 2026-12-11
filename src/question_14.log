@@ -1,0 +1,46 @@
+{'steps': 20000, 'batch_size': 32, 'lr': 0.0003, 'warmup': 1000, 'clip': 1.0, 'context': 256, 'emb': 300, 'heads': 6, 'depth': 6, 'dropout': 0.1, 'device': 'mps'}
+
+step=0 val=5.459 bits
+seed:   'thetic mouse qui'
+sample: 'uto.unk.startgjpq.padwmsa.unktkw.unk(ngw..startawfweeqweymgts.unkq)hmqpw.endacwnw ).padsn.enddj.padmjy.startbbecqo(ygpo.endsh(cs.startwtn.padn.startwg.endw.start).cjja.start.endaw(.endy.startgacia.unkoi.starti.unkfqw.padm.padkohfbnmffqbhdpr.start.endtsgckw)u.endc(g.padfqgoft c)hytqt.padct.starttcyuq.unkmgmhmarypw.unk(.endugwfopr'
+
+step=2000 val=0.576 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . a engaged businessman ran . the lawyer goes with a willowy teacher quickly . a synthetic koala hiked . a bear runs while a quick engineer goes ( at a gorgeous cat ) quickly . a spectacular man '
+
+step=4000 val=1.030 bits
+seed:   'thetic mouse qui'
+sample: 'ckly ) . a nice person hiked ( while a synthetic engineer runs ) quickly . a businesswoman runs to the reluctant businessman . the businesswoman walked ( at a synthetic judge ) . the businesswoman run'
+
+step=6000 val=1.792 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . a short lawyer runs for a synthetic businesswoman . the judge runs . a engineer runs ( while the woman went ( while a person hiked ( but the mouse runs to a engineer ) ) quickly ) impatiently i'
+
+step=8000 val=1.942 bits
+seed:   'thetic mouse qui'
+sample: 'ckly ) . the reluctant judge walks while a woman hiked impatiently quickly . the reluctant lawyer walks but the synthetic businessman runs at the engaged man impatiently . a businessman walks but the '
+
+step=10000 val=2.145 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . the woman runs ( at the woman ) quickly . the mouse runs ( but a systematic teacher went ( while a willowy businessman hiked ( but a willowy businessman ran ( to a nice woman ) ) ) ) . the spec'
+
+step=12000 val=2.243 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . a engineer ran but the quick dog hiked ( while a teacher hiked ( at the teacher ) ) ) . the busy bear goes but the bunny ran . a engineer runs ( with the systematic judge ) . the short koala hi'
+
+step=14000 val=2.373 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . the willowy dog runs but a reluctant businessman hiked ( but a businesswoman walks ) . the mouse hiked ( with the lawyer ) . the person walked ( on the reluctant bear ) . the synthetic cat goes'
+
+step=16000 val=2.427 bits
+seed:   'thetic mouse qui'
+sample: 'ckly impatiently . the teacher walks with the reluctant teacher . the bunny ran ( but a gorgeous businessman runs to the businessman ) . the busy woman walked ( while the bear ran ) impatiently . the '
+
+step=18000 val=2.561 bits
+seed:   'thetic mouse qui'
+sample: 'ckly . a woman walked ( but a engineer goes with the cat ) quickly . a gorgeous cat walked ( with a spectacular bear ) quickly . a busy judge walked on a busy person . the lawyer walks . the dog hiked'
+
+step=20000 val=2.448 bits
+seed:   'thetic mouse qui'
+sample: 'ckly ) . the busy dog runs ( for the businessman ) . a willowy koala runs ( but a woman hiked ( but the koala ran ( on a bear ) ) briefly ) . a synthetic koala walks ( with a businessman ) . the bear '
+

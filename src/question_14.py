@@ -11,8 +11,8 @@ from question_11 import CONTEXT, DEPTH, DROPOUT, EMB, HEADS, AutoregressiveTrans
 from question_12 import get_device, validation_bits
 from question_13 import SAMPLE_LENGTH, SEED_LENGTH, generate, to_text
 
-STEPS = 100_000
-EVAL_EVERY = 5_000
+STEPS = 20_000
+EVAL_EVERY = 2_000
 BATCH_SIZE = 32
 LR = 3e-4
 WARMUP = 1_000
