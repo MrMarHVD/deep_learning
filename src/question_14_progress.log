@@ -2,73 +2,74 @@ wandb: Loading settings from /Users/havardvd/.config/wandb/settings
 wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /Users/havardvd/.netrc.
 wandb: Currently logged in as: havardjvd (havardvd) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
 wandb: Tracking run with wandb version 0.31.3
-wandb: Run data is saved locally in /Users/havardvd/git/Vrije/deep_learning/assignment_3/src/wandb/run-20261211_112354-9tm7ttt9
+wandb: Run data is saved locally in /Users/havardvd/git/Vrije/deep_learning/assignment_3/src/wandb/run-20261211_192110-ew5j66si
 wandb: Run `wandb offline` to turn off syncing.
 wandb: Syncing run question-14
 wandb: ⭐️ View project at https://forge.coreweave.com/wandb/havardvd/dl-assignment-3
-wandb: 🚀 View run at https://forge.coreweave.com/wandb/havardvd/dl-assignment-3/runs/9tm7ttt9
-step=0 val=5.459 bits
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/havardvd/dl-assignment-3/runs/ew5j66si
+step=0 val=5.402 bits
 seed:   'thetic mouse qui'
-sample: 'uto.unk.startgjpq.padwmsa.unktkw.unk(ngw..startawfweeqweymgts.unkq)hmqpw.endacwnw ).padsn.enddj.padmjy.startbbecqo(ygpo.endsh(cs.startwtn.padn.startwg.endw.start).cjja.start.endaw(.endy.startgacia.unkoi.starti.unkfqw.padm.padkohfbnmffqbhdpr.start.endtsgckw)u.endc(g.padfqgoft c)hytqt.padct.starttcyuq.unkmgmhmarypw.unk(.endugwfopr'
+sample: 'uto.unk.startkjpq.padw.sa.unktgw.unk(nkwl.startaw.unkweeqwey.kts.unkq)h.qpw.endabwnw ).padsn.enddj.pad.jy.startccebqo(ykpo.endsh(bs.startwtn.padn.startwk.endw.start)mbjja.start.endaw(.endy.startkabia.unkoi.starti.unkfqw.pad..padgohfcn.ffqchdpr.start.endtskbgw)u.endb(k.padfqkos yb)hytqt.padbt.starttbyuq.unk.k.h.arypw.unk(.endukwfopr'
 
-step=2000 val=0.576 bits
+step=2000 val=0.565 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . a engaged businessman ran . the lawyer goes with a willowy teacher quickly . a synthetic koala hiked . a bear runs while a quick engineer goes ( at a gorgeous cat ) quickly . a spectacular man '
+sample: 'ckly . a engaged koala hiked ( at a man ) . a systematic bunny runs . the synthetic judge walked while the cat hiked at a willowy bear . a lawyer goes for a willowy koala quick bunny . the willowy man'
 
-step=4000 val=1.030 bits
+step=4000 val=0.549 bits
 seed:   'thetic mouse qui'
-sample: 'ckly ) . a nice person hiked ( while a synthetic engineer runs ) quickly . a businesswoman runs to the reluctant businessman . the businesswoman walked ( at a synthetic judge ) . the businesswoman run'
+sample: 'ckly ) ) . the man walked while a reluctant woman walks . the engineer runs ( on a spectacular man ) . a quick person hiked for the busy businesswoman . the cat goes but a reluctant person goes ( but '
 
-step=6000 val=1.792 bits
+step=6000 val=0.569 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . a short lawyer runs for a synthetic businesswoman . the judge runs . a engineer runs ( while the woman went ( while a person hiked ( but the mouse runs to a engineer ) ) quickly ) impatiently i'
+sample: 'ckly . a businessman hiked while a gorgeous cat went . a nice dog walked ( but a lawyer went ) . the willowy businessman walks while a nice woman goes while a businesswoman hiked while the busy mouse '
 
-step=8000 val=1.942 bits
+step=8000 val=0.552 bits
 seed:   'thetic mouse qui'
-sample: 'ckly ) . the reluctant judge walks while a woman hiked impatiently quickly . the reluctant lawyer walks but the synthetic businessman runs at the engaged man impatiently . a businessman walks but the '
+sample: 'ckly ) . the nice engineer went ( for the gorgeous dog ) briefly . the busy bear went . the gorgeous lawyer goes ( but a judge walked ( but a gorgeous cat goes but the koala went ) briefly ) . a short'
 
-step=10000 val=2.145 bits
+step=10000 val=0.560 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . the woman runs ( at the woman ) quickly . the mouse runs ( but a systematic teacher went ( while a willowy businessman hiked ( but a willowy businessman ran ( to a nice woman ) ) ) ) . the spec'
+sample: 'ckly . a spectacular bunny walks for a dog . a man walked on the lawyer . the businessman walks ( while a lawyer goes ( but the lawyer hiked on the bear ) ) . a busy woman hiked ( with a short busines'
 
-step=12000 val=2.243 bits
+step=12000 val=0.557 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . a engineer ran but the quick dog hiked ( while a teacher hiked ( at the teacher ) ) ) . the busy bear goes but the bunny ran . a engineer runs ( with the systematic judge ) . the short koala hi'
+sample: 'ckly quickly . a quick dog goes ( but a cat walks ) . a mouse went at the dog . a person went for the engaged lawyer . the mouse goes while a busy teacher hiked ( but the systematic lawyer runs ) . th'
 
-step=14000 val=2.373 bits
+step=14000 val=0.565 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . the willowy dog runs but a reluctant businessman hiked ( but a businesswoman walks ) . the mouse hiked ( with the lawyer ) . the person walked ( on the reluctant bear ) . the synthetic cat goes'
+sample: 'ckly ) . a engineer walked ( but the nice bunny walked but the koala walked ( but the gorgeous businesswoman hiked ( while a judge walks ( on a man ) ) ) ) . the short judge runs . a quick lawyer runs'
 
-step=16000 val=2.427 bits
+step=16000 val=0.559 bits
 seed:   'thetic mouse qui'
-sample: 'ckly impatiently . the teacher walks with the reluctant teacher . the bunny ran ( but a gorgeous businessman runs to the businessman ) . the busy woman walked ( while the bear ran ) impatiently . the '
+sample: 'ckly impatiently briefly . the systematic mouse went while the teacher hiked ( but the busy mouse walked while a judge went while the busy dog hiked on the spectacular teacher ) . the businesswoman ra'
 
-step=18000 val=2.561 bits
+step=18000 val=0.550 bits
 seed:   'thetic mouse qui'
-sample: 'ckly . a woman walked ( but a engineer goes with the cat ) quickly . a gorgeous cat walked ( with a spectacular bear ) quickly . a busy judge walked on a busy person . the lawyer walks . the dog hiked'
+sample: 'ckly . a businessman runs . the systematic teacher walked while the koala hiked but a short bear hiked ( but a synthetic businessman runs at the koala ) . a engaged bunny goes . the gorgeous teacher r'
 
-step=20000 val=2.448 bits
+wandb: 500 encountered ({"error":"mysql query exceeded guard deadline: context deadline exceeded"}), retrying request
+step=20000 val=0.535 bits
 seed:   'thetic mouse qui'
-sample: 'ckly ) . the busy dog runs ( for the businessman ) . a willowy koala runs ( but a woman hiked ( but the koala ran ( on a bear ) ) briefly ) . a synthetic koala walks ( with a businessman ) . the bear '
+sample: 'ckly ) quickly ) . a short judge hiked ( but the cat walked but the willowy judge walked ( to the woman ) ) . the systematic businessman walks ( while a person goes briefly ) . the busy businesswoman '
 
-wandb: uploading artifact run-9tm7ttt9-samples; updating run metadata
-wandb: uploading artifact run-9tm7ttt9-samples
-wandb: uploading media/table/samples_20000_a9f0a41db6e88ee921d4.table.json; uploading output.log; uploading wandb-summary.json; uploading config.yaml
-wandb: uploading history steps 20000-20000, summary, console lines 39-42
+wandb: uploading artifact run-ew5j66si-samples; updating run metadata
+wandb: uploading artifact run-ew5j66si-samples
+wandb: uploading media/table/samples_20000_2d544dd3e6286f4ca2a4.table.json; uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
 wandb: 
 wandb: Run history:
-wandb:        gradient_norm ▅▄▃▂▃▃▆▄▅▇█▇▆▅▆▄▅▃▄▃▅▄▄▂▄▂▂▂▃▃▃▂▂▂▂▁▂▁▂▁
-wandb:        learning_rate ▁▃██████████████████████████████████████
-wandb: train_bits_per_token █▃▃▃▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
-wandb:      validation_bits █▁▂▃▃▃▃▄▄▄▄
+wandb:        gradient_norm ▇█▃▃▃▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▂▂▂▁▁▄▂▁▁▁▁▂▁▁▁▁▁▁▂▁
+wandb:        learning_rate ▁▂██████████████████████████████████████
+wandb: train_bits_per_token █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:      validation_bits █▁▁▁▁▁▁▁▁▁▁
 wandb: 
 wandb: Run summary:
-wandb:        gradient_norm 0.29745
+wandb:        gradient_norm 0.1683
 wandb:        learning_rate 0.0003
-wandb: train_bits_per_token 0.0676
-wandb:      validation_bits 2.44775
+wandb: train_bits_per_token 0.55976
+wandb:      validation_bits 0.53545
 wandb: 
-wandb: 🚀 View run question-14 at: https://forge.coreweave.com/wandb/havardvd/dl-assignment-3/runs/9tm7ttt9
+wandb: 🚀 View run question-14 at: https://forge.coreweave.com/wandb/havardvd/dl-assignment-3/runs/ew5j66si
 wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/havardvd/dl-assignment-3
 wandb: Synced 5 W&B file(s), 11 media file(s), 22 artifact file(s) and 0 other file(s)
-wandb: Find logs at: ./wandb/run-20261211_112354-9tm7ttt9/logs
+wandb: Find logs at: ./wandb/run-20261211_192110-ew5j66si/logs

@@ -8,7 +8,7 @@ import wandb
 import data_trf as data
 from question_10 import input_target_batch, sample_batch
 from question_11 import CONTEXT, DEPTH, DROPOUT, EMB, HEADS, AutoregressiveTransformer
-from question_12 import get_device, validation_bits
+from question_12 import TRAIN_SIZE, get_device, validation_bits
 from question_13 import SAMPLE_LENGTH, SEED_LENGTH, generate, to_text
 
 STEPS = 20_000
@@ -31,12 +31,12 @@ def per_token_loss(logits, targets):
 def main():
     torch.manual_seed(0)
     device = get_device()
-    (train_data, val_data), (i2c, c2i) = data.load_toy(final=False)
+    (train_data, val_data), (i2c, c2i) = data.load_toy(ntrain=TRAIN_SIZE, final=False)
     model = AutoregressiveTransformer(len(i2c)).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=LR)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min(1.0, (step + 1) / WARMUP))
 
-    config = dict(steps=STEPS, batch_size=BATCH_SIZE, lr=LR, warmup=WARMUP, clip=CLIP, context=CONTEXT,
+    config = dict(steps=STEPS, train_size=TRAIN_SIZE, batch_size=BATCH_SIZE, lr=LR, warmup=WARMUP, clip=CLIP, context=CONTEXT,
                   emb=EMB, heads=HEADS, depth=DEPTH, dropout=DROPOUT, device=device)
     wandb.init(project="dl-assignment-3", name="question-14", config=config)
     samples_table = wandb.Table(columns=["step", "validation_bits", "seed", "sample"])
