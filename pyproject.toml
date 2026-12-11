@@ -7,5 +7,6 @@ dependencies = [
     "numpy>=2.5.5",
     "torch>=2.15.0",
     "tqdm>=4.70.1",
+    "wandb>=0.31.3",
     "wget>=3.2",
 ]
