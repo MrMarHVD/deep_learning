@@ -10,12 +10,7 @@ NUM_GREY_LEVELS = 256
 
 
 class Decoder(nn.Module):
-    """Deterministic map from latent vectors z to the parameters (logits) of p(x|z).
-
-    output_type="bernoulli":   returns logits of shape (B, 1, 28, 28); sigmoid gives pixel probabilities.
-    output_type="categorical": returns logits of shape (B, 256, 28, 28); softmax over dim 1 gives
-                               a distribution over the 256 grey values for every pixel.
-    """
+    """Deterministic map from latent vectors z to the parameters (logits) of p(x|z)."""
 
     def __init__(self, latent_dim=32, hidden_dim=512, output_type="bernoulli"):
         super().__init__()
@@ -30,7 +25,9 @@ class Decoder(nn.Module):
             self.channels_per_pixel = NUM_GREY_LEVELS
 
         self.hidden = nn.Linear(latent_dim, hidden_dim)
-        self.output = nn.Linear(hidden_dim, IMAGE_SIZE * IMAGE_SIZE * self.channels_per_pixel)
+        self.output = nn.Linear(
+            hidden_dim, IMAGE_SIZE * IMAGE_SIZE * self.channels_per_pixel
+        )
 
     def forward(self, z):
         batch_size = z.size(0)
