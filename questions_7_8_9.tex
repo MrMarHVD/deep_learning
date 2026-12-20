@@ -1,0 +1,123 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} % For inserting images
+\usepackage{minted}   % For typesetting code
+\usepackage{eulervm}  % We suggest the Euler typeface for math, but feel free to comment this.
+\usepackage{charter}  % This typeface works well with Euler
+\usepackage{xcolor}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{bm}
+
+\title{Assignment 4A: Variational Auto-Encoders (Questions 7--9)}
+\author{FirstName LastName (Student number)}
+
+\input{commands}
+
+\begin{document}
+
+\maketitle
+
+\section{Answers}
+
+\paragraph{question 7} We trained the Bernoulli VAE (latent dimension $32$, hidden dimension $512$) on binarised MNIST ($50{,}000$ train / $10{,}000$ validation) for $20$ epochs using Adam with learning rate $10^{-3}$ and batch size $128$. The validation negative ELBO drops from $549.58$ at epoch $0$ to $89.25$ at epoch $20$ (reconstruction $57.89$, KL $31.36$), while the final training loss is $86.60$ (reconstruction $54.71$, KL $31.90$).
+
+Figure~\ref{fig:q7-loss} shows the train and validation loss curves, and Figure~\ref{fig:q7-rec-samples} shows validation reconstructions (using posterior mean and expected pixel probabilities) alongside random prior samples drawn from $p(\z) = \mathcal{N}(\mathbf{0}, \mathbf{I})$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/q7_loss_curves.png}
+    \caption{Training and validation negative ELBO over $20$ epochs (Bernoulli decoder, latent dimension $32$).}
+    \label{fig:q7-loss}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/q7_reconstructions_samples.png}
+    \caption{Left: original validation digits (top) and their reconstructions (bottom). Right: $16$ Bernoulli samples drawn from the trained model with $\z \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$.}
+    \label{fig:q7-rec-samples}
+\end{figure}
+
+\paragraph{question 8} We trained the same Bernoulli VAE architecture with latent dimension $2$ for $30$ epochs (Adam, learning rate $10^{-3}$, batch size $128$). The final training negative ELBO is $144.11$ (reconstruction $137.84$, KL $6.28$) and the final validation negative ELBO is $147.23$ (reconstruction $140.90$, KL $6.33$).
+
+Figure~\ref{fig:q8-scatter} plots the encoded posterior means of all $10{,}000$ validation images colored by digit class, and Figure~\ref{fig:q8-images} replaces well-spaced points with their actual MNIST images. Digits form coherent, smoothly transitioning regions (for example, $0$ and $6$ at the lower left, $3$, $5$, and $8$ near the center, $4$, $7$, and $9$ above, and $1$ on the right transitioning smoothly in stroke slant).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/q8_latent_scatter.png}
+    \caption{2D latent space (posterior means on the validation set) colored by digit class under the standard normal prior $\mathcal{N}(\mathbf{0}, \mathbf{I})$.}
+    \label{fig:q8-scatter}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/q8_latent_images.png}
+    \caption{The same 2D latent space with points replaced by actual validation images.}
+    \label{fig:q8-images}
+\end{figure}
+
+\paragraph{question 9} We replace the standard normal prior with a non-standard, correlated $d$-dimensional multivariate Gaussian prior $p(\z) = \mathcal{N}(\bm{\mu}_p, \bm{\Sigma}_p)$. For our $d = 2$ experiment, we choose
+\[
+\bm{\mu}_p = \begin{pmatrix} 2.0 \\ -1.0 \end{pmatrix}, \qquad
+\bm{\Sigma}_p = \begin{pmatrix} 2.0 & 1.2 \\ 1.2 & 1.0 \end{pmatrix},
+\]
+which is symmetric positive definite ($\det \bm{\Sigma}_p = 0.56$) with correlation $\rho \approx 0.85$.
+
+\medskip
+\noindent\textbf{KL divergence.} For a multivariate Gaussian posterior $q(\z \mid \x) = \mathcal{N}(\bm{\mu}_q, \bm{\Sigma}_q)$ and multivariate Gaussian prior $p(\z) = \mathcal{N}(\bm{\mu}_p, \bm{\Sigma}_p)$, the closed-form KL divergence is:
+\[
+\mathrm{KL}\big(q(\z \mid \x) \,\|\, p(\z)\big)
+= \frac{1}{2} \left(
+    \operatorname{tr}\!\big(\bm{\Sigma}_p^{-1} \bm{\Sigma}_q\big)
+    + (\bm{\mu}_p - \bm{\mu}_q)^\top \bm{\Sigma}_p^{-1} (\bm{\mu}_p - \bm{\mu}_q)
+    - d
+    + \log \frac{\det \bm{\Sigma}_p}{\det \bm{\Sigma}_q}
+\right).
+\]
+When the encoder remains diagonal ($\bm{\Sigma}_q = \operatorname{diag}(\bm{\sigma}_q^2)$), this simplifies to $\operatorname{tr}(\bm{\Sigma}_p^{-1}\bm{\Sigma}_q) = \sum_{j=1}^d (\bm{\Sigma}_p^{-1})_{jj} \sigma_{q,j}^2$ and $\log \det \bm{\Sigma}_q = \sum_{j=1}^d \log \sigma_{q,j}^2$. Setting $\bm{\mu}_p = \mathbf{0}$ and $\bm{\Sigma}_p = \mathbf{I}$ recovers the standard normal KL from question~4.
+
+\medskip
+\noindent\textbf{Reparametrisation trick.} To sample from a general multivariate Gaussian $\mathcal{N}(\bm{\mu}, \bm{\Sigma})$, we compute its Cholesky factorisation $\bm{\Sigma} = \mathbf{L}\mathbf{L}^\top$ ($\mathbf{L}$ lower triangular) and transform standard normal noise $\bm{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ via
+\[
+\z = \bm{\mu} + \mathbf{L}\bm{\epsilon}.
+\]
+Because the encoder $q(\z \mid \x)$ still outputs a diagonal Gaussian, its reparametrisation $\z = \bm{\mu}_q + \bm{\sigma}_q \odot \bm{\epsilon}$ is unchanged (if $q$ were generalised to full covariance, it would use the same Cholesky form $\bm{\mu}_q + \mathbf{L}_q \bm{\epsilon}$). For sampling from the prior $p(\z)$ during generation, we use $\z = \bm{\mu}_p + \mathbf{L}_p \bm{\epsilon}$.
+
+\begin{minted}{python}
+def kl_multivariate(mean, log_variance, prior_mean, prior_precision, prior_logdet):
+    var = log_variance.exp()
+    trace_term = (var * prior_precision.diagonal()).sum(dim=1)
+    diff = prior_mean - mean
+    quad_term = torch.einsum("bi,ij,bj->b", diff, prior_precision, diff)
+    logdet_q = log_variance.sum(dim=1)
+    dim = mean.size(1)
+    return 0.5 * (trace_term + quad_term - dim + prior_logdet - logdet_q)
+
+def prior_sample(self, num_samples, device):
+    eps = torch.randn(num_samples, self.latent_dim, device=device)
+    return self.prior_mean + eps @ self.prior_tril.T
+\end{minted}
+
+We verified \texttt{kl\_multivariate} against \texttt{torch.distributions.kl\_divergence} (max absolute error $1.53 \times 10^{-5}$ in float32) and trained the model with the same hyperparameters as question~8 ($30$ epochs, Adam, learning rate $10^{-3}$, batch size $128$). Figures~\ref{fig:q9-scatter} and~\ref{fig:q9-images} show the updated latent space.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/q9_latent_scatter.png}
+    \caption{2D latent space under the multivariate Gaussian prior, with the prior mean and $2\sigma$ covariance contour overlaid.}
+    \label{fig:q9-scatter}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/q9_latent_images.png}
+    \caption{The updated 2D latent space with points replaced by actual validation images.}
+    \label{fig:q9-images}
+\end{figure}
+
+\medskip
+\noindent\textbf{Discussion.} Compared with question~8, the latent space shifts and stretches to align with the new prior: the empirical mean of the validation posterior means moves from $[-0.09, 0.23]$ to $[1.79, -0.97]$ (close to $\bm{\mu}_p = [2.0, -1.0]$), and their empirical covariance aligns diagonally with $\bm{\Sigma}_p$ (correlation $0.78$ vs.\ prior $0.85$, empirical covariance $\bigl[\begin{smallmatrix} 3.31 & 1.78 \\ 1.78 & 1.58 \end{smallmatrix}\bigr]$). Despite this affine deformation, the relative digit topology is preserved ($0$ and $6$ at the lower-left extreme, $1$ at the upper-right extreme, and intermediate digits clustered near the center), and the final validation negative ELBO is nearly unchanged ($149.47$ vs.\ $147.23$ in question~8; training $145.36$, reconstruction $143.29$, KL $6.17$). This is expected because a flexible MLP encoder and decoder can absorb an invertible affine change of prior coordinates with minimal impact on model fit.
+
+\end{document}
