@@ -12,3 +12,8 @@ CLAUDE.local.md
 # Weights & Biases runs and model checkpoints
 wandb/
 *.pt
+
+data/
+results/
+
+.DS_Store
